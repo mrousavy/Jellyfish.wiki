@@ -17,3 +17,7 @@ enum Status
     Error
 }
 ```
+
+Result:
+
+![Demo Screenshot](https://raw.githubusercontent.com/mrousavy/Jellyfish/master/Images/demo_enums.png)
