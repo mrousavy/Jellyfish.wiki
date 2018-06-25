@@ -1,3 +1,4 @@
+# Jellyfish
 <p align="center">
   <img src="https://github.com/mrousavy/Jellyfish/raw/master/Images/jellyfish.png" height="120" />
   <h3 align="center">Jellyfish</h3>
@@ -25,5 +26,47 @@ Compared to other **MVVM Frameworks** like [MVVM Light](http://www.mvvmlight.net
 * using modern code style
 * exactly fitting my needs
 
+# Wiki
 
 This wiki shows usage of the **Jellyfish** framework. Use the right navigation bar for accessing the pages.
+
+## Results
+> Clean code.
+```cs
+public class LoginViewModel : ObservableObject
+{
+    [Property]
+    public string Username { get; set; }
+}
+```
+.. instead of
+
+```cs
+public class LoginViewModel : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    protected virtual void OnPropertyChanged(string propertyName)
+    {
+          PropertyChangedEventHandler handler = PropertyChanged;
+          if (handler != null)
+          {
+              handler(this, new PropertyChangedEventArgs(propertyName));
+          }
+    }
+
+    private string _username;
+    public string Username
+    {
+        get
+	{
+	    return _username;
+	}
+	set
+	{
+	    _username = value;
+	    OnPropertyChanged("Username");
+	}
+    }
+}
+```
