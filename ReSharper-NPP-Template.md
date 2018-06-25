@@ -24,3 +24,8 @@ public $TYPE$ $PROPERTY$
 6. Save to apply
 
 In any `.cs` file you can write `npp` to insert the template at the current position (needs to be a class inheriting `ObservableObject` to work)
+
+
+Result:
+
+![NPP Demo GIF](https://raw.githubusercontent.com/mrousavy/Jellyfish/master/Images/demo_npp.gif)
