@@ -1,4 +1,3 @@
-# View Models
 Every **ViewModel** needs to implement the [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs) class:
 
 ```cs
