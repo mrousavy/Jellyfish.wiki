@@ -18,7 +18,7 @@ public string Username
 }
 ```
 
-> If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/blob/master/NPPTemplate.md).
+> If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/wiki/ReSharper-NPP-Template).
 
 Or even cleaner (work in progress):
 ```cs
