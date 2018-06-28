@@ -14,7 +14,7 @@
     </h3>
 </p>
 
-> **Jellyfish** aims to **eliminate boilerplate MVVM** code as much as possible, while providing additional functionality such as application preferences, message channels and more.
+**Jellyfish** aims to **eliminate boilerplate MVVM** code as much as possible, while providing additional functionality such as application preferences, message channels and more.
 
 
 ## Results
