@@ -1,1 +1,0 @@
-[Getting Started](https://github.com/mrousavy/Jellyfish/wiki/Getting-started)
