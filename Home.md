@@ -1,4 +1,3 @@
-# Jellyfish
 <p align="center">
   <img src="https://github.com/mrousavy/Jellyfish/raw/master/Images/jellyfish.png" height="120" />
   <h3 align="center">Jellyfish Wiki</h3>
@@ -14,7 +13,10 @@
 	<p align="center">
 		This wiki shows usage of the <strong>Jellyfish</strong> framework. Use the right navigation bar for accessing the pages.
 	</p>
-  </blockquote>
+    </blockquote>
+    <h3 align="center">
+        <a href="https://github.com/mrousavy/Jellyfish/wiki/Getting-started">Getting Started 📖</a>
+    </h3>
 </p>
 
 ## Results
