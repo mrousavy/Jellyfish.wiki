@@ -29,4 +29,4 @@ bool CanExecute(MyObject parameter)
     return parameter.SomeValue == true;
 }
 ```
-> Be sure to call [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs#L65)
+> Make sure to call [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs#L65)
