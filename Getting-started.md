@@ -25,7 +25,7 @@ For each View _(Window, Control, ..)_, create the corresponding **Model**, **Vie
 
 ##### Model
 ```cs
-class UserListModel
+class UserListModel : Model
 { ... }
 ```
 
