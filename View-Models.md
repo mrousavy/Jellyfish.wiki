@@ -9,14 +9,14 @@ public class LoginViewModel : ViewModel
 
 The `ViewModel` base class inherits from [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs) (see: [View Models or Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/ViewModels-or-ObservableObjects)).
 
-Using this base class' [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L37) function allows for quick notifying properties:
+Using the `ObservableObject` base class [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L37) function allows for quick notifying properties:
 
 ```cs
-private string _username;
-public string Username
+private User _user;
+public User User
 {
-    get => _username;
-    set => Set(ref _username, value);
+    get => _user;
+    set => Set(ref _user, value);
 }
 ```
 
@@ -25,5 +25,5 @@ public string Username
 Or even cleaner (work in progress):
 ```cs
 [Property]
-public string Username { get; set; }
+public User User { get; set; }
 ```
