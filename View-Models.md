@@ -34,6 +34,7 @@ You can bind your **ViewModel** to a given **View** by defining a **DataTemplate
     <login:LoginView />
 </DataTemplate>
 ```
+> "To present the type `LoginViewModel`, show a `LoginView` and set the `DataContext`"
 
 WPF will automatically look up the bound view to the data template if you set the [`Content`](https://msdn.microsoft.com/en-us/library/system.windows.controls.contentcontrol.content(v=vs.110).aspx) of any control to your view model:
 
