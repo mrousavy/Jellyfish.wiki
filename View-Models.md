@@ -1,7 +1,7 @@
 Every **ViewModel** needs to implement the [`ViewModel`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ViewModel.cs) class:
 
 ```cs
-public class LoginViewModel : ViewModel
+class LoginViewModel : ViewModel
 {
     ...
 }
@@ -12,18 +12,53 @@ The `ViewModel` base class inherits from [`ObservableObject`](https://github.com
 Using the `ObservableObject` base class [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L37) function allows for quick notifying properties:
 
 ```cs
-private User _user;
-public User User
+class LoginViewModel : ViewModel
 {
-    get => _user;
-    set => Set(ref _user, value);
+    private User _user;
+    public User User
+    {
+        get => _user;
+        set => Set(ref _user, value);
+    }
 }
 ```
 
 > If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/wiki/ReSharper-NPP-Template).
 
-Or even cleaner (work in progress):
-```cs
-[Property]
-public User User { get; set; }
+
+
+### Data Templates
+You can bind your **ViewModel** to a given **View** by defining a **DataTemplate** in a resource dictionary (e.g. `App.xaml`):
+```xaml
+<DataTemplate DataType="{x:Type login:LoginViewModel}">
+    <login:LoginView />
+</DataTemplate>
 ```
+
+WPF will automatically look up the bound view to the data template if you set the [`Content`](https://msdn.microsoft.com/en-us/library/system.windows.controls.contentcontrol.content(v=vs.110).aspx) of any control to your view model:
+
+```xaml
+<Window ...>
+    <UserControl Content="{Binding CenterContent}" />
+</Window>
+```
+
+```cs
+class MainViewModel : ViewModel
+{
+    private object _centerContent;
+    public object CenterContent
+    {
+        get => _centerContent;
+        set => Set(ref _centerContent, value);
+    }
+
+    private void ShowLoginPage()
+    {
+        // Set content of UserControl to a ViewModel
+        CenterContent = new LoginViewModel();
+    }
+}
+```
+
+As you can see, no UI code is required as WPF will automatically notice that the `CenterContent` changed, and look up the corresponding **View**.
