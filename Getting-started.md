@@ -48,7 +48,7 @@ class UserListViewModel : ViewModel
     }
 }
 ```
-> See [View Models 📖](https://github.com/mrousavy/Jellyfish/wiki/View-Models)
+> See [Models 📖](https://github.com/mrousavy/Jellyfish/wiki/Models) and [View Models 📖](https://github.com/mrousavy/Jellyfish/wiki/View-Models)
 
 ### 3. Additional Observable Objects
 Every object with properties that need to be observed for changes needs to implement the [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs) class:
