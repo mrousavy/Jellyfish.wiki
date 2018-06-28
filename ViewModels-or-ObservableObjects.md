@@ -1,0 +1,5 @@
+In **Jellyfish** you differentiate between an _observable object_ and a _view model_:
+* [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs): An object that implements the [`INotifyPropertyChanged`](https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=vs.110).aspx) interface by notifying any subscribers upon property changes via the [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L37) method
+* [`ViewModel`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ViewModel.cs): The actual **ViewModel** in the [MVVM Pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel#Components_of_MVVM_pattern). A ViewModel also **inherits from ObservableObject**, but provides additional functionality specifically for ViewModels
+
+See also: [ViewModel 📖](https://github.com/mrousavy/Jellyfish/wiki/View-Models), [Observable Object 📖](https://github.com/mrousavy/Jellyfish/wiki/Observable-Objects)
