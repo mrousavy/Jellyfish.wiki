@@ -1,32 +1,70 @@
 The [`RelayCommand`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs) is an [`ICommand`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) implementation.
 
-Allowing any parameter with [`CanExecute`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand.canexecute(v=vs.110).aspx) always true:
+
+### RelayCommand
+
+For example, a button's `Command` property can bind to an `ICommand`:
+```xaml
+<Window ...>
+    <Button Command="{Binding LoginCommand}" />
+</Window>
+```
+
+Initialize the `ICommand` with a non-generic `RelayCommand` instance and the given action/callback:
 ```cs
-ICommand LoginCommand = new RelayCommand(LoginAction);
-// ...
-void LoginAction(object parameter)
+class LoginViewModel
 {
-    // Login button clicked
+    private ICommand _loginCommand;
+    public ICommand LoginCommand
+    {
+        get => _loginCommand;
+        set => Set(ref _loginCommand, value);
+    }
+
+    public LoginViewModel()
+    {
+        LoginCommand = new RelayCommand(LoginAction);
+    }
+
+    void LoginAction(object parameter)
+    {
+        // Login button clicked
+    }
 }
 ```
 
-Allowing only parameters of type `MyObject`:
-```cs
-ICommand LoginCommand = new RelayCommand<MyObject>(LoginAction);
-// ...
-void LoginAction(MyObject parameter)
-{
-    // Login button clicked
-}
+### Parameterized
+
+Next to the `Command` binding, most controls also support supplying additional command parameters:
+```xaml
+<Window ...>
+    <Button Command="{Binding LoginCommand}" CommandParameter="{Binding Text, ElementName=UsernameTextBox}" />
+</Window>
 ```
 
-Custom [`CanExecute`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand.canexecute(v=vs.110).aspx):
+Initialize as [`RelayCommand<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand%7BT%7D.cs):
 ```cs
-ICommand LoginCommand = new RelayCommand<MyObject>(LoginAction, CanExecute);
-// ...
-bool CanExecute(MyObject parameter)
-{
-    return parameter.SomeValue == true;
-}
+    // ...
+    LoginCommand = new RelayCommand<string>(LoginAction);
+    // ...
+    void LoginAction(string parameter)
+    {
+        // Login button clicked
+    }
+```
+
+
+### CanExecute
+
+You can also define a custom query ([`CanExecute`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand.canexecute(v=vs.110).aspx)) to check whether the command is currently able to execute. This requires the parameterized command, as it uses the `parameter` to check for validity. The WPF [`Button`](https://msdn.microsoft.com/en-us/library/system.windows.controls.button(v=vs.110).aspx), for example, gets disabled if `CanExecute` evaluates to `false`.
+
+```cs
+    // ...
+    LoginCommand = new RelayCommand<string>(LoginAction);
+    // ...
+    bool CanExecute(string parameter)
+    {
+        return !string.IsNullOrWhitespace(parameter);
+    }
 ```
 > Make sure to call [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs#L65)
