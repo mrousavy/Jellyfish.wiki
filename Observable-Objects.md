@@ -22,8 +22,18 @@ public string Username
 
 > If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/wiki/ReSharper-NPP-Template).
 
-Or even cleaner (work in progress):
+You can also force a `PropertyChanged` invocation by using the [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L52) function:
+
 ```cs
-[Property]
-public string Username { get; set; }
+public string UserString => $"Mr./Mrs. {User}";
+
+public User User
+{
+    get => _user;
+    set
+    {
+        Set(ref _user, value);
+        Notify(nameof(UserString));
+    }
+}
 ```
