@@ -25,14 +25,14 @@ public string Username
 You can also force a `PropertyChanged` invocation by using the [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L52) function:
 
 ```cs
-public string UserString => $"Mr./Mrs. {User}";
+public string UserString => $"{Title} {Username}";
 
-public User User
+public string Username
 {
-    get => _user;
+    get => _username;
     set
     {
-        Set(ref _user, value);
+        Set(ref _username, value);
         Notify(nameof(UserString));
     }
 }
