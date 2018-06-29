@@ -1,4 +1,4 @@
-The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/IFeed.cs) interface declares a basic feed that can be used to notify any subscribers in this feed about sudden changes within the application domain in realtime. (Implementation: [`MessageChannel<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/MessageChannel.cs))
+The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/IFeed.cs) interface declares a basic feed that can be used to notify any subscribers in this feed about sudden changes within the application domain in realtime. (Implementation: [`MessageFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/MessageFeed.cs))
 
 As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `MessageFeed<string>` and `MessageFeed<int>` will never interfere each other.
 
