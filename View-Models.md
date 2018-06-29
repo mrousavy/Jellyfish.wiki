@@ -9,7 +9,7 @@ class LoginViewModel : ViewModel
 
 The `ViewModel` base class inherits from [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs) (see: [View Models or Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/ViewModels-or-ObservableObjects)).
 
-Using the `ObservableObject` base class [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L37) function allows for quick notifying properties:
+Using the `ObservableObject` base class [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L39) function allows for quick notifying properties:
 
 ```cs
 class LoginViewModel : ViewModel
@@ -25,6 +25,21 @@ class LoginViewModel : ViewModel
 
 > If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/wiki/ReSharper-NPP-Template).
 
+You can also force a `PropertyChanged` invocation by using the [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L52) function:
+
+```cs
+public string UserString => $"Mr./Mrs. {User}";
+
+public User User
+{
+    get => _user;
+    set
+    {
+        Set(ref _user, value);
+        Notify(nameof(UserString));
+    }
+}
+```
 
 
 ### Data Templates
