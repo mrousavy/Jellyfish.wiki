@@ -14,7 +14,7 @@
     </h3>
 </p>
 
-**Jellyfish** aims to **eliminate boilerplate MVVM** code as much as possible, while providing additional functionality such as [application preferences](https://github.com/mrousavy/Jellyfish/wiki/Preferences), [message channels](https://github.com/mrousavy/Jellyfish/wiki/Message-Channels) and more.
+**Jellyfish** aims to **eliminate boilerplate MVVM** code as much as possible, while providing additional functionality such as [application preferences](https://github.com/mrousavy/Jellyfish/wiki/Preferences), [message feeds](https://github.com/mrousavy/Jellyfish/wiki/Feeds) and more.
 
 
 ## Results
