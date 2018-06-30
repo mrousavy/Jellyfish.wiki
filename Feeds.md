@@ -14,6 +14,14 @@ feed.MessageReceived += OnMessageReceived;
 feed.Notify("Hello world!");
 ```
 
+To access all previous messages sent in this `Feed<T>`, use the `Messages` list:
+```cs
+foreach (var message in feed.Messages)
+{
+    Console.WriteLine(message);
+}
+```
+
 
 ### Example
 For example, an application has two windows:
