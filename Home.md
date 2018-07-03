@@ -14,7 +14,7 @@
     </h3>
 </p>
 
-**Jellyfish** aims to **eliminate boilerplate MVVM** code (such as [commands](https://github.com/mrousavy/Jellyfish/wiki/Commands), [`INotifyPropertyChanged`](https://github.com/mrousavy/Jellyfish/wiki/Observable-Objects), ..) as much as possible, while providing additional functionality such as [application preferences](https://github.com/mrousavy/Jellyfish/wiki/Preferences), [message feeds](https://github.com/mrousavy/Jellyfish/wiki/Feeds) and more.
+**Jellyfish** aims to **eliminate boilerplate MVVM** code (such as [commands](https://github.com/mrousavy/Jellyfish/wiki/⚡-Commands), [`INotifyPropertyChanged`](https://github.com/mrousavy/Jellyfish/wiki/🔗-Observable-Objects), ..) as much as possible, while providing additional functionality such as [application preferences](https://github.com/mrousavy/Jellyfish/wiki/⚙️-Preferences), [message feeds](https://github.com/mrousavy/Jellyfish/wiki/🔔-Feeds) and more.
 
 
 ## Results
