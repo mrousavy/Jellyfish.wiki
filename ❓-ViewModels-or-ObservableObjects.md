@@ -43,4 +43,4 @@ class User : ObservableObject
 ```
 
 
-See also: [ViewModel 📖](https://github.com/mrousavy/Jellyfish/wiki/📝-View-Models), [Observable Object 📖](https://github.com/mrousavy/Jellyfish/wiki/📝-Observable-Objects)
+See also: [ViewModel 📖](https://github.com/mrousavy/Jellyfish/wiki/📝-View-Models), [Observable Object 📖](https://github.com/mrousavy/Jellyfish/wiki/🔗-Observable-Objects)
