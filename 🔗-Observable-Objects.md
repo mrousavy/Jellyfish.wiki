@@ -9,7 +9,7 @@ public class User : ObservableObject
 
 For view models see: [View Models or Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/ViewModels-or-ObservableObjects).
 
-Using this base class' [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L39) function allows for quick notifying properties:
+Using the [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L39) function allows for quick notifying properties:
 
 ```cs
 private string _username;
@@ -22,7 +22,7 @@ public string Username
 
 > If you are using [ReSharper](https://www.jetbrains.com/resharper/) you can define a [notify-property-changed-property template](https://github.com/mrousavy/Jellyfish/wiki/ReSharper-NPP-Template).
 
-You can also force a `PropertyChanged` invocation by using the [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L52) function:
+You can also force a `PropertyChanged` invocation by using the [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs#L54) function:
 
 ```cs
 public string UserString => $"{Title} {Username}";
