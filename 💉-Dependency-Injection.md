@@ -1,6 +1,6 @@
 **Jellyfish** allows quick and easy dependency injection (or auto-wiring).
 
-This is useful, when you have an interface (e.g. `IUser`) and want to lazy-initialize it, so you can change the implementation anytime.
+This is useful, when you have any base type (e.g. interface `IUser`) and want to lazy-initialize it, so you can change the implementation anytime.
 
 It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup).
 
@@ -11,9 +11,9 @@ To register a type for dependency injection, use the [`Register` overloads](http
 #### Binding
 The Injector will automatically call the matching constructor when using type bindings:
 ```cs
-Injector.Register<IUser, User>();                          // bind generic types
-Injector.Register<IUser, User>("John", "Smith");           // bind with constructor arguments
-Injector.Register(typeof(IUser), typeof(User));            // bind types
+Injector.Register<IUser, User>();                // bind generic types
+Injector.Register<IUser, User>("John", "Smith"); // bind with constructor arguments
+Injector.Register(typeof(IUser), typeof(User));  // bind types
 ```
 
 #### Templating
