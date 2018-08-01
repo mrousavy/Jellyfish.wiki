@@ -1,11 +1,11 @@
-The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/IFeed.cs) interface declares a basic feed that can be used to notify any subscribers in this feed about sudden changes within the application domain in realtime. (Implementation: [`MessageFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/MessageFeed.cs))
+The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/IFeed.cs) interface declares a basic feed that can be used to notify any subscribers in this feed about sudden changes within the application domain in realtime. (Implementation: [`Feed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs))
 
-As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `MessageFeed<string>` and `MessageFeed<int>` will never interfere each other.
+As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `IFeed<string>` and `IFeed<int>` will never interfere each other.
 
-To get the feed for the given type, use the `Feed` property:
+To get the feed for the given type, use the [`Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L18) property:
 
 ```cs
-var feed = MessageFeed<string>.Feed;
+var feed = Feed<string>.Instance;
 ```
 
 On this feed, you can send and receive simultaneously:
@@ -14,7 +14,9 @@ feed.MessageReceived += OnMessageReceived;
 feed.Notify("Hello world!");
 ```
 
-To access all previous messages sent in this `Feed<T>`, use the `Messages` list:
+> You can also use the static [`Feed::Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function to notify a feed without having a reference
+
+To access all previous messages sent in this `IFeed<T>`, use the `Messages` list:
 ```cs
 foreach (var message in feed.Messages)
 {
@@ -41,13 +43,12 @@ class NewUser
 
 Create-User Window:
 ```cs
-var feed = MessageFeed<NewUser>.Feed;
-feed.Notify(new NewUser(DateTime.Now, createdUser));
+Feed.Notify(new NewUser(DateTime.Now, createdUser));
 ```
 
 User-List Window:
 ```cs
-var feed = MessageFeed<NewUser>.Feed;
+var feed = Feed<NewUser>.Instance;
 feed.MessageReceived += OnMessageReceived;
 // ...
 void OnMessageReceived(NewUser newUser)
