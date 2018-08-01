@@ -2,7 +2,7 @@ The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Fee
 
 As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `IFeed<string>` and `IFeed<int>` will never interfere each other.
 
-To get the feed for the given type, use the [`Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L18) property:
+To get the feed for the given type, use the [`Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L26) property:
 
 ```cs
 var feed = Feed<string>.Instance;
