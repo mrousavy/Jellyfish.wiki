@@ -71,11 +71,11 @@ void LoginAction(object parameter)
 > See [Commands 📖](https://github.com/mrousavy/Jellyfish/wiki/⚡-Commands)
 
 ### 5. Message Feeds
-The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/IFeed.cs) allows notifying any subscribers in this feed about sudden changes within the application domain in realtime.
+The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/IFeed.cs) allows notifying any subscribers in this feed about sudden changes within the application domain in realtime.
 
 ```cs
-var feed = MessageFeed<string>.Feed;
-feed.Notify("Hello other ViewModels!");
+Feed<string>.Instance.MessageReceived += OnMessageReceived;
+Feed.Notify("Hello other ViewModels!");
 ```
 
-> See [Message Feeds 📖](https://github.com/mrousavy/Jellyfish/wiki/🔔-Feeds)
+> See [Feeds 📖](https://github.com/mrousavy/Jellyfish/wiki/🔔-Feeds)
