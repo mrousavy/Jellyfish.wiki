@@ -6,7 +6,7 @@ It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish
 
 
 ## Registering
-To register a type for dependency injection, use the [`Register` overloads](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L10-L67) in the [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L8) interface.
+To register a type for dependency injection, use the [`Register` overloads](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L10-L88) in the [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) interface.
 
 #### Binding
 The Injector will automatically call the matching constructor when using type bindings:
@@ -32,7 +32,7 @@ Injector.Register<IUser>(myUser);
 <br />
 
 ## Initializing
-To initialize a property using the Injector, use the [`Initialize`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L92) function:
+To initialize a property using the Injector, use the [`Initialize`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L120) function:
 ```cs
 IUser user = Injector.Initialize<IUser>();
 ```
