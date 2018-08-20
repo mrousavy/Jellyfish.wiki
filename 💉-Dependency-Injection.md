@@ -49,3 +49,4 @@ class LoginViewModel : ViewModel
     }
 }
 ```
+> Or manually call [`InjectProperties<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L16) and [`InjectFields<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L48)
