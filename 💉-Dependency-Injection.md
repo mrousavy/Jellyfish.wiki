@@ -24,7 +24,7 @@ Injector.Register(typeof(IUser), () => new User());        // template types
 ```
 
 #### Defining
-The Injector will assign a pre-defined value to the property an initialization request is made on:
+The Injector will assign a pre-defined value (**Singleton**) to the property an initialization request is made on:
 ```cs
 Injector.Register<IUser>(myUser);
 ```
