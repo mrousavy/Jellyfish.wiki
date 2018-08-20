@@ -36,6 +36,8 @@ class CustomViewModel : INode<NotifyReason>, INode<NewUser>
 }
 ```
 
+> Please note that there are no polymorphic subscribers, so when notifying `Feed<string>`, the base type(s) (in this case `Feed<object>`) will not be notified.
+
 ### Notify
 To notify all subscribers, use the static [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function:
 ```cs
