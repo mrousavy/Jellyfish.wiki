@@ -18,6 +18,8 @@ class CustomViewModel : INode<NotifyReason>
 }
 ```
 
+> For each `INode<T>` a [weak reference](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/weak-references) is maintained and removed if the `INode<T>` instance is garbage collected. You can manually unsubscribe aswell using the [`Unregister`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Extensions/FeedExtensions.cs#L22) extension method.
+
 If there are **multiple feeds** you want to subscribe to, you must **explicitly declare the generic type** on the `Subscribe()` call:
 
 ```cs
