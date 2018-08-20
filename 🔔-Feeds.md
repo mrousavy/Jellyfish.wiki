@@ -1,9 +1,9 @@
-The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/IFeed.cs) interface declares a basic feed that can be used to notify any subscribers in this feed about sudden changes within the application domain in realtime. (Implementation: [`Feed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs))
+The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/IFeed.cs) interface declares a basic feed that can be used to **notify any subscribers in this feed about sudden changes within the application domain** in realtime. (Implementation: [`Feed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs))
 
 As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `IFeed<string>` and `IFeed<int>` will never interfere each other.
 
 ### Subscribe
-To subscribe to a feed, implement the [`INode<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/INode%7BT%7D.cs) interface and call the [`Register()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Extensions/FeedExtensions.cs#L12) extension method:
+To **subscribe to a feed**, implement the [`INode<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/INode%7BT%7D.cs) interface and call the [`Register()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Extensions/FeedExtensions.cs#L12) extension method:
 
 ```cs
 class CustomViewModel : INode<NotifyReason>
@@ -18,13 +18,31 @@ class CustomViewModel : INode<NotifyReason>
 }
 ```
 
+If there are **multiple feeds** you want to subscribe to, you must **explicitly declare the generic type** on the `Subscribe()` call:
+
+```cs
+class CustomViewModel : INode<NotifyReason>, INode<NewUser>
+{
+    public CustomViewModel
+    {
+        this.Register<NotifyReason>();
+        this.Register<NewUser>();
+    }
+
+    public void MessageReceived(NotifyReason reason)
+    { ... }
+    public void MessageReceived(NewUser newUser)
+    { ... }
+}
+```
+
 ### Notify
-To notify all subscribers about something, use the static [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function:
+To notify all subscribers, use the static [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function:
 ```cs
 Feed.Notify(NotifyReason.RefreshView);
 ```
 
-To access the `Feed<T>` instance, use the [`Feed<T>.Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L29) singleton property.
+> The `Feed<T>` instance can also be accessed using the [`Feed<T>.Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L29) singleton property.
 
 <br />
 <br />
