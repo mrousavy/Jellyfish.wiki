@@ -2,8 +2,27 @@
 
 This is useful, when you have any base type (e.g. interface `IUser`) and want to lazy-initialize it, so you can change the implementation anytime.
 
-It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup).
+It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
+##### App instance
+```cs
+partial class App : Application
+{
+    IInjector Injector { get; }
+    App()
+    {
+        Injector = new Injector();
+    }
+}
+```
+##### Singleton
+```cs
+class Statics
+{
+    private static IInjector _instance;
+    public static IInjector Instance => _instance ?? (_instance = new Injector());
+}
+```
 
 ## Registering
 To register a type for dependency injection, use the [`Register` overloads](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L10-L88) in the [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) interface.
