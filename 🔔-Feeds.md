@@ -2,28 +2,32 @@ The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Fee
 
 As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `IFeed<string>` and `IFeed<int>` will never interfere each other.
 
-To get the feed for the given type, use the [`Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L26) property:
+### Subscribe
+To subscribe to a feed, implement the [`INode<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/INode%7BT%7D.cs) interface and call the [`Register()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Extensions/FeedExtensions.cs#L12) extension method:
 
 ```cs
-var feed = Feed<string>.Instance;
-```
-
-On this feed, you can send and receive simultaneously:
-```cs
-feed.MessageReceived += OnMessageReceived;
-feed.Notify("Hello world!");
-```
-
-> You can also use the static [`Feed::Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function to notify a feed without having a reference
-
-To access all previous messages sent in this `IFeed<T>`, use the `Messages` list:
-```cs
-foreach (var message in feed.Messages)
+class CustomViewModel : INode<NotifyReason>
 {
-    Console.WriteLine(message);
+    public CustomViewModel
+    {
+        this.Register();
+    }
+
+    public void MessageReceived(NotifyReason reason)
+    { ... }
 }
 ```
 
+### Notify
+To notify all subscribers about something, use the static [`Notify`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed.cs#L13) function:
+```cs
+Feed.Notify(NotifyReason.RefreshView);
+```
+
+To access the `Feed<T>` instance, use the [`Feed<T>.Instance`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/Feed%7BT%7D.cs#L29) singleton property.
+
+<br />
+<br />
 
 ### Example
 For example, an application has two windows:
@@ -48,12 +52,12 @@ Feed.Notify(new NewUser(DateTime.Now, createdUser));
 
 User-List Window:
 ```cs
-var feed = Feed<NewUser>.Instance;
-feed.MessageReceived += OnMessageReceived;
-// ...
-void OnMessageReceived(NewUser newUser)
+class UserListViewModel : INode<NewUser>
 {
-    Users.Add(newUser.User);
+    void MessageReceived(NewUser newUser)
+    {
+        Users.Add(newUser.User);
+    }
 }
 ```
 
