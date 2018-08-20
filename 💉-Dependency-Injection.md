@@ -69,3 +69,5 @@ class LoginViewModel : ViewModel
 }
 ```
 > Or manually call [`InjectProperties<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L16) and [`InjectFields<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L48)
+
+> See also: [View Model Locator 📖](https://github.com/mrousavy/Jellyfish/wiki/%F0%9F%94%8D-View-Model-Locator)
