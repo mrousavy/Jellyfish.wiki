@@ -41,6 +41,8 @@ public User User
 }
 ```
 
+> See also: [View Model Locator 📖](https://github.com/mrousavy/Jellyfish/wiki/%F0%9F%94%8D-View-Model-Locator)
+
 
 ### Data Templates
 You can bind your **ViewModel** to a given **View** by defining a **DataTemplate** in a resource dictionary (e.g. `App.xaml`):
