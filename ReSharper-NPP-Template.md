@@ -1,3 +1,8 @@
+> If you are not using ReSharper, you can also download the [`inpcp` snippet](https://github.com/mrousavy/Jellyfish/blob/master/vsix/Jellyfish.Snippets/inpcp.snippet) and import it in **Tools** > **Code Snippets Manager** (See [Create a Code Snippet 🌐](https://docs.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet))
+
+<br/>
+
+
 > Create a custom template `npp` for `INotifyPropertyChanged` properties.
 
 
