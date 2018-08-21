@@ -27,3 +27,8 @@ Create new MVVM Views by **right-clicking the Project**, **Add** > **New Item** 
 The **VSIX** will create a new folder for this View, and create the corresponding **Model**, **ViewModel** and **View** (Window or UserControl).
 
 ⚠️ Make sure to add the **ViewModel** to the **ViewModelLocator**, otherwise the **View** will not be able to set the `DataContext` (See [View-Model Locator 📖](https://github.com/mrousavy/Jellyfish/wiki/%F0%9F%94%8D-View-Model-Locator)) ⚠️
+
+
+<br/>
+
+> The Source code for the Visual Studio Extension can be found under [`/vsix/`](https://github.com/mrousavy/Jellyfish/tree/master/vsix).
