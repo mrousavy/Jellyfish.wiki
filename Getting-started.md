@@ -51,7 +51,7 @@ class UserListViewModel : ViewModel
 > See [Models 📖](https://github.com/mrousavy/Jellyfish/wiki/📝-Models) and [View Models 📖](https://github.com/mrousavy/Jellyfish/wiki/📝-View-Models)
 
 ### 3. Additional Observable Objects
-Every object with properties that need to be observed for changes needs to implement the [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/ObservableObject.cs) class:
+Every object with properties that need to be observed for changes needs to implement the [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/ObservableObject.cs) class:
 
 ```cs
 class User : ObservableObject
@@ -60,7 +60,7 @@ class User : ObservableObject
 > See [Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/🔗-Observable-Objects)
 
 ### 4. Commands
-The [`RelayCommand`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs) is an [`ICommand`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) implementation.
+The [`RelayCommand`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand.cs) is an [`ICommand`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) implementation.
 
 ```cs
 ICommand LoginCommand = new RelayCommand(LoginAction);
@@ -71,7 +71,7 @@ void LoginAction(object parameter)
 > See [Commands 📖](https://github.com/mrousavy/Jellyfish/wiki/⚡-Commands)
 
 ### 5. Message Feeds
-The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Feeds/IFeed.cs) allows notifying any subscribers in this feed about sudden changes within the application domain in realtime.
+The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Feeds/IFeed.cs) allows notifying any subscribers in this feed about sudden changes within the application domain in realtime.
 
 ```cs
 class CustomViewModel : INode<NotifyReason>

@@ -1,4 +1,4 @@
-Every **Model** needs to implement the [`Model`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Model.cs) class:
+Every **Model** needs to implement the [`Model`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Model.cs) class:
 
 ```cs
 class LoginModel : Model

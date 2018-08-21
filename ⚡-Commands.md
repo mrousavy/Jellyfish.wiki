@@ -1,4 +1,4 @@
-The [`RelayCommand`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs) is an [`ICommand`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) implementation.
+The [`RelayCommand`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand.cs) is an [`ICommand`](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) implementation.
 
 
 ### RelayCommand
@@ -42,7 +42,7 @@ Next to the `Command` binding, most controls also support supplying additional c
 </Window>
 ```
 
-Initialize as [`RelayCommand<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand%7BT%7D.cs):
+Initialize as [`RelayCommand<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand%7BT%7D.cs):
 ```cs
     // ...
     LoginCommand = new RelayCommand<string>(LoginAction);
@@ -67,4 +67,4 @@ You can also define a custom query ([`CanExecute`](https://msdn.microsoft.com/en
         return !string.IsNullOrWhitespace(parameter);
     }
 ```
-> [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/RelayCommand.cs#L60) will automatically be called when a property changes in the `CanExecute` function
+> [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand.cs#L60) will automatically be called when a property changes in the `CanExecute` function

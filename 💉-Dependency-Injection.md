@@ -2,7 +2,7 @@
 
 This is useful, when you have any base type (e.g. interface `IUser`) and want to lazy-initialize it, so you can change the implementation anytime.
 
-It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
+It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
 ##### App instance
 ```cs
@@ -25,7 +25,7 @@ class Statics
 ```
 
 ## Registering
-To register a type for dependency injection, use the [`Register` overloads](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L10-L88) in the [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs) interface.
+To register a type for dependency injection, use the [`Register` overloads](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L10-L88) in the [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) interface.
 
 #### Binding
 The Injector will automatically call the matching constructor when using type bindings:
@@ -51,11 +51,11 @@ Injector.Register<IUser>(myUser);
 <br />
 
 ## Initializing
-To initialize a property using the Injector, use the [`Initialize`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/IInjector.cs#L120) function:
+To initialize a property using the Injector, use the [`Initialize`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L120) function:
 ```cs
 IUser user = Injector.Initialize<IUser>();
 ```
-You can also use the [`Inject<T>`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionExtensions.cs#L15) extension method to inject all properties and fields into any object:
+You can also use the [`Inject<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionExtensions.cs#L15) extension method to inject all properties and fields into any object:
 ```cs
 class LoginViewModel : ViewModel
 {
@@ -68,6 +68,6 @@ class LoginViewModel : ViewModel
     }
 }
 ```
-> Or manually call [`InjectProperties<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L16) and [`InjectFields<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/DependencyInjection/InjectionResolver.cs#L48)
+> Or manually call [`InjectProperties<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L16) and [`InjectFields<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L48)
 
 > See also: [View Model Locator 📖](https://github.com/mrousavy/Jellyfish/wiki/%F0%9F%94%8D-View-Model-Locator)

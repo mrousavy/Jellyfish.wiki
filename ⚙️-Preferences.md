@@ -1,6 +1,6 @@
 An abstract class definition for any application preferences.
 
-Create a new class that will hold your app preferences which inherits from the [`Preferences`](https://github.com/mrousavy/Jellyfish/blob/master/Jellyfish/Preferences.cs) class:
+Create a new class that will hold your app preferences which inherits from the [`Preferences`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Preferences.cs) class:
 ```cs
 public class DemoPreferences : Preferences
 {
