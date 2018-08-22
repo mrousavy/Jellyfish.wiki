@@ -1,3 +1,5 @@
+<h1 align="center">📦</h1>
+
 The **Jellyfish Visual Studio Extension** (VSIX) provides easy to use **project templates** for creating an MVVM project using Jellyfish, aswell as **item templates** for creating Views or Windows using a backing ViewModel and Model.
 
 The Visual Studio Extension can be downloaded on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mrousavy.jellyfishvsix) and works with Visual Studio 2017+.
