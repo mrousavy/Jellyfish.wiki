@@ -60,9 +60,9 @@ You can also define a custom query ([`CanExecute`](https://msdn.microsoft.com/en
 
 ```cs
     // ...
-    LoginCommand = new RelayCommand<string>(LoginAction);
+    LoginCommand = new RelayCommand<string>(LoginAction, CanLogin);
     // ...
-    bool CanExecute(string parameter)
+    bool CanLogin(string parameter)
     {
         return !string.IsNullOrWhitespace(parameter);
     }
