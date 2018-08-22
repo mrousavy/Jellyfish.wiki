@@ -60,7 +60,7 @@ You can also define a custom query ([`CanExecute`](https://msdn.microsoft.com/en
 
 ```cs
     // ...
-    LoginCommand = new RelayCommand<string>(LoginAction, CanLogin);
+    LoginCommand = new RelayCommand<string>(LoginAction, CanLogin);  // or use a lambda for CanLogin
     // ...
     bool CanLogin(string parameter)
     {
