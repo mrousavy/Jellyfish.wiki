@@ -42,7 +42,7 @@ Next to the `Command` binding, most controls also support supplying additional c
 </Window>
 ```
 
-Initialize as [`RelayCommand<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand%7BT%7D.cs):
+Initialize as [`RelayCommand<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand%7BT%7D.cs) to only allow `CommandParameter`s of type `T`:
 ```cs
     // ...
     LoginCommand = new RelayCommand<string>(LoginAction);
