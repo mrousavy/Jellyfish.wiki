@@ -11,7 +11,11 @@
   </blockquote>
 </p>
 
+<br/>
 
+📦 You can also use the [Jellyfish Visual Studio Extension 📖](https://github.com/mrousavy/Jellyfish/wiki/Jellyfish-VSIX) to **create a new MVVM project using Jellyfish**! If you do _not_ want to use the extension, follow this quickstart guide to get Jellyfish MVVM ready for your project:
+
+<br/>
 
 ### 1. Install
 
