@@ -4,9 +4,6 @@ Create a new class that will hold your app preferences which inherits from the [
 ```cs
 public class DemoPreferences : Preferences
 {
-    public DemoPreferences(string path) : base(path)
-    { }
-
     public int SomeInt { get; set; } = 400;
     public string SomeString { get; set; } = "test string";
     public bool SomeBool { get; set; } = false;
@@ -23,14 +20,13 @@ Loading and saving is pretty trivial with the `Preferences` base:
 
 * Creating new Preferences
 ```cs
-var prefs = new DemoPreferences(Preferences.RecommendedPath);
-prefs.Save();
+var prefs = new DemoPreferences();
+Preferences.Save(prefs, Preferences.RecommendedPath);
 ```
 
 * Loading Preferences
 ```cs
-var prefsLoaded = Preferences.Load<DemoPreferences>(Preferences.RecommendedPath);
-prefsLoaded.Save();
+var prefs = Preferences.Load<DemoPreferences>(Preferences.RecommendedPath);
 ```
 > Or `Preferences.LoadOrDefault`
 
