@@ -14,11 +14,8 @@ class UserViewModel : ViewModel
         set => Set(ref _user, value);
     }
 
-    [AutoCommand]
     public void LoginAction()
-    {
-        // ...
-    }
+    { ... }
 }
 ```
 
