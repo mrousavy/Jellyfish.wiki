@@ -67,4 +67,4 @@ You can also define a custom query ([`CanExecute`](https://msdn.microsoft.com/en
         return !string.IsNullOrWhitespace(parameter);
     }
 ```
-> [`RaiseCanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand.cs#L60) will automatically be called when a property changes in the `CanExecute` function
+> [`CanExecuteChanged`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/RelayCommand.cs#L60) will automatically be called when a property changes in the `CanExecute` function
