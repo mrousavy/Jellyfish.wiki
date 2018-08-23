@@ -19,8 +19,8 @@ partial class App : Application
 ```cs
 class Instances
 {
-    private static IInjector _instance;
-    public static IInjector Instance => _instance ?? (_instance = new Injector());
+    private static IInjector _injector;
+    public static IInjector Injector => _injector ?? (_injector = new Injector());
 }
 ```
 
