@@ -1,6 +1,6 @@
 **Jellyfish** allows quick and easy [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) (or auto-wiring).
 
-This can be useful when you want to [loosely couple](https://en.wikipedia.org/wiki/Loose_coupling) dependencies such as **properties**, **attributes**, **constructor parameters** and basic **variables**.
+This can be useful when you want to [loosely couple](https://en.wikipedia.org/wiki/Loose_coupling) dependencies such as **properties**, **fields**, **constructor parameters** and basic **variables**.
 
 It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
@@ -51,15 +51,23 @@ Injector.Register<IUser>(myUser);
 <br />
 
 ## Initializing
-To initialize a property using the Injector, use the [`Initialize`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L120) function:
+To initialize a property using the Injector, the [`Initialize<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L120) function is called.
+
+#### Manually
+You can manually call `Initialize<T>()` to initialize the given type (`T`).
 ```cs
 IUser user = Injector.Initialize<IUser>();
 ```
-You can also use the [`Inject<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionExtensions.cs#L15) extension method to inject all properties and fields into any object:
+
+#### Auto-Inject extension
+The [`Inject<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionExtensions.cs#L15) extension method automatically initializes all fields and properties with the [`[Dependency]`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Attributes/DependencyAttribute.cs) attribute:
+
 ```cs
 class LoginViewModel : ViewModel
 {
+    [Dependency]
     IUser User { get; set; }
+    [Dependency]
     IDatabaseService _service;
 
     LoginViewModel()
@@ -68,6 +76,29 @@ class LoginViewModel : ViewModel
     }
 }
 ```
-> Or manually call [`InjectProperties<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L16) and [`InjectFields<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L48)
+
+`Initialize<T>()` will call the following methods:
+* [`InjectProperties<T>(T, IInjector)`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L16)
+* [`InjectFields<T>(T, IInjector)`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L54)
+
+> If the field or property **is not null**, the Injector will ignore it to prevent overriding of existing values.
+
+
+#### Constructor Injection
+Some classes (e.g.: View-Models) **require** a service or some other sort of dependency. This dependency is often required upon object initialization (_constructor parameter_):
+
+```cs
+class UsersViewModel : ViewModel
+{
+    // required parameter
+    UsersViewModel(IDatabaseService service)
+    { ... }
+}
+```
+To inject parameters, use the [`InjectConstructor<T>(IInjector)`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/InjectionResolver.cs#L92) function:
+```cs
+var viewModel = InjectionResolver.InjectConstructor<UsersViewModel>(Injector);
+```
+The `InjectionResolver` will automatically look up any public constructors and tries to find the parameter types in the `Injector` instance. If no valid constructors could be found, an exception is thrown.
 
 > See also: [View Model Locator 📖](https://github.com/mrousavy/Jellyfish/wiki/%F0%9F%94%8D-View-Model-Locator)
