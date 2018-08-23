@@ -4,23 +4,23 @@ This can be useful when you want to [loosely couple](https://en.wikipedia.org/wi
 
 It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
-##### App instance
-```cs
-partial class App : Application
-{
-    IInjector Injector { get; }
-    App()
-    {
-        Injector = new Injector();
-    }
-}
-```
 ##### Singleton
 ```cs
 class Instances
 {
     private static IInjector _injector;
     public static IInjector Injector => _injector ?? (_injector = new Injector());
+}
+```
+
+##### App initialization
+```cs
+partial class App : Application
+{
+    App()
+    {
+        Instances.Injector.Register<..>();
+    }
 }
 ```
 
