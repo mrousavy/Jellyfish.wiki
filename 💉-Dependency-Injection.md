@@ -17,7 +17,7 @@ partial class App : Application
 ```
 ##### Singleton
 ```cs
-class Statics
+class Instances
 {
     private static IInjector _instance;
     public static IInjector Instance => _instance ?? (_instance = new Injector());
