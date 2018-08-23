@@ -2,6 +2,13 @@
 
 This can be useful when you want to [loosely couple](https://en.wikipedia.org/wiki/Loose_coupling) dependencies such as **properties**, **fields**, **constructor parameters** and basic **variables**.
 
+There are 3 major components in the **Jellyfish dependency injection system**:
+* `IInjector`: **Keeps track of all type-to-instance bindings** to initialize a given type at any point (e.g.: `IUser` gets initialized with `() => new User()`). In most cases, you only need **one instance** of the `IInjector` in your application (singleton).
+* `[Dependency] Attribute`: Marks **fields** or **properties** as _dependencies_ to be injected by the `InjectionResolver`.
+* `InjectionResolver`: Provides functions for initializing **fields**, **properties** or **constructors**. Uses the `IInjector` for actual type-to-instance binding lookups.
+
+<br/>
+
 It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
 ##### Singleton
@@ -51,7 +58,7 @@ Injector.Register<IUser>(myUser);
 <br />
 
 ## Initializing
-To initialize a property using the Injector, the [`Initialize<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L120) function is called.
+To initialize a property using the Injector, the [`Initialize<T>()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs#L120) type-to-instance binding lookup function is called.
 
 #### Manually
 You can manually call `Initialize<T>()` to initialize the given type (`T`).
