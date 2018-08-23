@@ -12,7 +12,7 @@ For example, a button's `Command` property can bind to an `ICommand`:
 
 Initialize the `ICommand` with a non-generic `RelayCommand` instance and the given action/callback:
 ```cs
-class LoginViewModel
+class LoginViewModel : ViewModel
 {
     private ICommand _loginCommand;
     public ICommand LoginCommand
