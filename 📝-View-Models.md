@@ -7,7 +7,7 @@ class LoginViewModel : ViewModel
 }
 ```
 
-The `ViewModel` base class inherits from [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/ObservableObject.cs) (see: [View Models or Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/ViewModels-or-ObservableObjects)).
+The `ViewModel` base class inherits from [`ObservableObject`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/ObservableObject.cs) but provides additional functionality to a plain `ObservableObject` (see: [View Models or Observable Objects 📖](https://github.com/mrousavy/Jellyfish/wiki/ViewModels-or-ObservableObjects)).
 
 Using the `ObservableObject` base class [`Set`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/ObservableObject.cs#L39) function allows for quick notifying properties:
 
