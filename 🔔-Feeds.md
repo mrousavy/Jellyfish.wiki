@@ -3,14 +3,14 @@ The [`IFeed<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish
 As this class is generic, you can use any type you want. Each type `TMessage` has it's own feed, so `IFeed<string>` and `IFeed<int>` will never interfere each other.
 
 ### Subscribe
-To **subscribe to a feed**, implement the [`INode<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Feeds/INode%7BT%7D.cs) interface and call the [`Register()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Extensions/FeedExtensions.cs#L12) extension method:
+To **subscribe to a feed**, implement the [`INode<T>`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Feeds/INode%7BT%7D.cs) interface and call the [`Subscribe()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Extensions/FeedExtensions.cs#L12) extension method:
 
 ```cs
 class CustomViewModel : INode<NotifyReason>
 {
     public CustomViewModel
     {
-        this.Register();
+        this.Subscribe();
     }
 
     public void MessageReceived(NotifyReason reason)
@@ -18,7 +18,7 @@ class CustomViewModel : INode<NotifyReason>
 }
 ```
 
-> For each `INode<T>` a [weak reference](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/weak-references) is maintained and removed if the `INode<T>` instance is garbage collected. You can manually unsubscribe aswell using the [`Unregister()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Extensions/FeedExtensions.cs#L22) extension method.
+> For each `INode<T>` a [weak reference](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/weak-references) is maintained and removed if the `INode<T>` instance is garbage collected. You can manually unsubscribe aswell using the [`Unsubscribe()`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/Extensions/FeedExtensions.cs#L22) extension method.
 
 If there are **multiple feeds** you want to subscribe to, you must **explicitly declare the generic type** on the `Subscribe()` call:
 
@@ -27,8 +27,8 @@ class CustomViewModel : INode<NotifyReason>, INode<NewUser>
 {
     public CustomViewModel
     {
-        this.Register<NotifyReason>();
-        this.Register<NewUser>();
+        this.Subscribe<NotifyReason>();
+        this.Subscribe<NewUser>();
     }
 
     public void MessageReceived(NotifyReason reason)
@@ -76,6 +76,7 @@ User-List Window:
 ```cs
 class UserListViewModel : INode<NewUser>
 {
+    ...
     void MessageReceived(NewUser newUser)
     {
         Users.Add(newUser.User);
