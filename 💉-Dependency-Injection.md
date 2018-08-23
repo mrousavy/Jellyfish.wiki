@@ -1,6 +1,6 @@
-**Jellyfish** allows quick and easy dependency injection (or auto-wiring).
+**Jellyfish** allows quick and easy [dependency injection 🌐](https://en.wikipedia.org/wiki/Dependency_injection) (or auto-wiring).
 
-This is useful, when you have any base type (e.g. interface `IUser`) and want to lazy-initialize it, so you can change the implementation anytime.
+This can be useful when you want to [loosely couple 🌐](https://en.wikipedia.org/wiki/Loose_coupling) dependencies such as **properties**, **attributes**, **constructor parameters** and basic **variables**.
 
 It is recommended to use one [`IInjector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/IInjector.cs) (implementation: [`Injector`](https://github.com/mrousavy/Jellyfish/blob/master/src/Jellyfish/DependencyInjection/Injector.cs)) instance throughout the application and register any types as soon as possible (application startup):
 
