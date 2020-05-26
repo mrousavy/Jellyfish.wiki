@@ -4,9 +4,10 @@ The View-Model Locator helps **initializing and injecting View-Models and it's d
 Begin by creating the View-Model Locator object:
 
 ```cs
-class ViewModelLocator
+public class ViewModelLocator
 {
-    UserViewModel UserViewModel => InjectionResolver.InjectConstructor<UserViewModel>(injector);
+    private readonly IInjector _injector = new Injector();
+    public UserViewModel UserViewModel => InjectionResolver.InjectConstructor<UserViewModel>(_injector);
     // other view models go here
 }
 ```
